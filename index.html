@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>₹299 रिचार्ज ऑफर - गणतंत्र दिवस & जन्माष्टमी</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+    :root {
+        --saffron: #FF9933;
+        --white: #FFFFFF;
+        --green: #138808;
+        --blue: #000080;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+    body {
+        background: 
+            linear-gradient(135deg, var(--saffron) 0%, var(--saffron) 33%, var(--white) 33%, var(--white) 66%, var(--green) 66%, var(--green) 100%),
+            url('https://i.ibb.co/t0GDQS6/file-0000000018b861f58bbb54f486cd227c.png') no-repeat center/cover;
+        background-blend-mode: overlay;
+        background-size: cover;
+        color: var(--blue);
+        overflow-x: hidden;
+    }
+    .container {
+        max-width: 500px;
+        margin: 60px auto 120px auto; /* bottom space for ad */
+        background: rgba(255,255,255,0.92);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        position: relative;
+        z-index: 2;
+    }
+    h1 {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+    }
+    p {
+        margin-bottom: 20px;
+    }
+    input, select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid var(--blue);
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+    button {
+        width: 100%;
+        padding: 15px;
+        background: var(--blue);
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1.1rem;
+    }
+    button:hover {
+        transform: scale(1.05);
+    }
+    #refer-section {
+        display: none;
+    }
+    #share-count {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: red;
+        margin: 10px 0;
+    }
+    .fireworks-container {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+    }
+    .firework {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #fff;
+        animation: explode 1s ease-out forwards;
+        opacity: 0;
+    }
+    @keyframes explode {
+        0% { transform: scale(0); opacity: 1; }
+        50% { transform: scale(3); opacity: 1; }
+        100% { transform: scale(6); opacity: 0; }
+    }
+    #offer-image {
+        width: 100%;
+        border-radius: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* Bottom sticky Ad */
+    #ad-banner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        max-height: 90px;
+        z-index: 9999;
+        background: transparent;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<!-- Fireworks -->
+<div class="fireworks-container"></div>
+
+<div class="container">
+    <img id="offer-image" src="https://i.ibb.co/t0GDQS6/file-0000000018b861f58bbb54f486cd227c.png" alt="गणतंत्र दिवस & जन्माष्टमी">
+    
+    <h1>🇮🇳 गणतंत्र दिवस & जन्माष्टमी ऑफर 🎉</h1>
+    <p>भारत सरकार की तरफ से ₹299 का रिचार्ज <b>मुफ्त</b> पाएं! अभी Claim करें।</p>
+    
+    <div id="claim-section">
+        <input type="tel" id="mobile" placeholder="मोबाइल नंबर डालें" maxlength="10">
+        <select id="sim">
+            <option value="">सिम चुनें</option>
+            <option>Jio</option>
+            <option>Airtel</option>
+            <option>Vi</option>
+            <option>BSNL</option>
+        </select>
+        <button onclick="claimOffer()">🎁 Claim Now</button>
+    </div>
+
+    <div id="refer-section">
+        <h2>✅ आपका रिचार्ज कन्फर्म होगा जब आप 10 दोस्तों को रेफर करेंगे</h2>
+        <div id="share-count">0/10 Shares Completed</div>
+        <button onclick="shareWhatsApp()">📲 WhatsApp पर शेयर करें</button>
+    </div>
+</div>
+
+<!-- Bottom Sticky Adsterra Ad -->
+<div id="ad-banner">
+<script type="text/javascript">
+	atOptions = {
+		'key' : '7381529bd772a667476c317f5001145e',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7381529bd772a667476c317f5001145e/invoke.js"></script>
+</div>
+
+<script>
+let shareCounter = 0;
+
+function claimOffer() {
+    let mobile = document.getElementById('mobile').value.trim();
+    let sim = document.getElementById('sim').value;
+    if(mobile.length !== 10 || isNaN(mobile)) {
+        alert("कृपया सही मोबाइल नंबर डालें");
+        return;
+    }
+    if(sim === "") {
+        alert("कृपया सिम चुनें");
+        return;
+    }
+    document.getElementById('claim-section').style.display = "none";
+    document.getElementById('refer-section').style.display = "block";
+    for(let i=0;i<25;i++) createFirework();
+}
+
+function shareWhatsApp() {
+    shareCounter++;
+    document.getElementById('share-count').innerText = `${shareCounter}/10 Shares Completed`;
+
+    let message = "🎉 भारत सरकार गणतंत्र दिवस & जन्माष्टमी ऑफर 🎉\n₹299 का रिचार्ज मुफ्त पाएं!\nअभी Claim करें: " + window.location.href;
+    let url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+
+    if(shareCounter >= 10) {
+        alert("🎉 बधाई हो! आपने 10 शेयर पूरे कर लिए। आपका रिचार्ज कन्फर्म हो गया है।");
+    }
+}
+
+function createFirework() {
+    let fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = Math.random()*100 + "%";
+    fw.style.top = Math.random()*100 + "%";
+    document.querySelector(".fireworks-container").appendChild(fw);
+    setTimeout(()=>fw.remove(), 2000);
+}
+</script>
+
+</body>
+</html>
